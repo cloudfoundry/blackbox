@@ -34,7 +34,7 @@ func NewSyslogServer(inbox *Inbox) *SyslogServer {
 
 func (s *SyslogServer) Start() {
 	port := fmt.Sprintf("%d", 9090+GinkgoParallelProcess())
-	l, err := net.Listen("tcp", ":"+port)
+	l, err := net.Listen("tcp", ":"+port) // #nosec G102
 	Expect(err).NotTo(HaveOccurred())
 	l.Close()
 
